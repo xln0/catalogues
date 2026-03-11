@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartCampus Pro — Catalogue Professionnel</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Nunito:ital,wght@0,300;0,400;0,600;0,700;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #07111f;
+  --navy2: #0d1e33;
+  --navy3: #112240;
+  --blue: #1e90ff;
+  --blue-light: #5ab4ff;
+  --amber: #f5a623;
+  --amber-light: #ffd07a;
+  --teal: #00d4b4;
+  --white: #eef4ff;
+  --muted: rgba(238,244,255,0.45);
+  --border: rgba(30,144,255,0.15);
+  --border2: rgba(238,244,255,0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  font-family: 'Nunito', sans-serif;
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* ─── NOISE TEXTURE ─── */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 999;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity: 0.6;
+}
+
+/* ─── SIDEBAR NAV ─── */
+.sidenav {
+  position: fixed; left: 0; top: 0; bottom: 0;
+  width: 60px;
+  background: rgba(13,30,51,0.95);
+  border-right: 1px solid var(--border2);
+  display: flex; flex-direction: column;
+  align-items: center;
+  padding: 24px 0;
+  z-index: 100;
+  gap: 6px;
+}
+.sidenav-logo {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: 0.6rem; letter-spacing: 2px;
+  color: var(--blue); writing-mode: vertical-rl;
+  text-transform: uppercase; margin-bottom: 20px;
+}
+.sidenav-num {
+  width: 34px; height: 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.6rem;
+  color: var(--muted); cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+  text-decoration: none;
+}
+.sidenav-num:hover { background: rgba(30,144,255,0.15); color: var(--blue); border-color: var(--border); }
+
+/* ─── MAIN ─── */
+main { margin-left: 60px; }
+
+/* ─── HERO / COVER ─── */
+.cover {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 80px 80px 80px 80px;
+  position: relative;
+  overflow: hidden;
+}
+.cover-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 50%, rgba(30,144,255,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(245,166,35,0.08) 0%, transparent 60%),
+    linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+}
+.cover-grid-lines {
+  position: absolute; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(30,144,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30,144,255,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.cover-content { position: relative; z-index: 1; max-width: 720px; }
+.cover-eyebrow {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+  letter-spacing: 4px; text-transform: uppercase;
+  color: var(--amber); margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+.cover-eyebrow::before {
+  content: ''; width: 40px; height: 1px; background: var(--amber);
+}
+.cover-title {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: clamp(3.5rem, 7vw, 6.5rem);
+  line-height: 0.95; letter-spacing: -2px;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+.cover-title span { color: var(--blue); }
+.cover-subtitle {
+  font-family: 'Syne', sans-serif; font-weight: 400;
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  color: var(--muted); margin-bottom: 36px; line-height: 1.4;
+  max-width: 560px;
+}
+.cover-tagline {
+  font-size: 0.88rem; color: var(--muted); font-weight: 300;
+  font-style: italic; border-left: 2px solid var(--blue);
+  padding-left: 16px; line-height: 1.6; max-width: 480px;
+}
+.cover-badges {
+  display: flex; gap: 12px; margin-top: 40px; flex-wrap: wrap;
+}
+.badge {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.65rem;
+  letter-spacing: 1px; padding: 6px 16px;
+  border: 1px solid var(--border); border-radius: 2px;
+  color: var(--blue-light);
+  background: rgba(30,144,255,0.07);
+}
+.cover-circle {
+  position: absolute; right: 80px; top: 50%;
+  transform: translateY(-50%);
+  width: 420px; height: 420px;
+  border: 1px solid rgba(30,144,255,0.1);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1;
+}
+.cover-circle::before {
+  content: ''; position: absolute;
+  width: 300px; height: 300px;
+  border: 1px solid rgba(30,144,255,0.15);
+  border-radius: 50%;
+}
+.cover-circle::after {
+  content: ''; position: absolute;
+  width: 180px; height: 180px;
+  background: radial-gradient(circle, rgba(30,144,255,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.cover-inner-logo {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: 1rem; letter-spacing: 3px; color: rgba(30,144,255,0.6);
+  text-align: center; z-index: 2;
+}
+.cover-inner-logo small { display: block; font-size: 0.55rem; letter-spacing: 6px; color: var(--muted); margin-top: 4px; }
+
+/* ─── SECTION BASE ─── */
+.section {
+  padding: 80px 80px;
+  border-bottom: 1px solid var(--border2);
+  position: relative;
+}
+.section:nth-child(even) { background: rgba(13,30,51,0.5); }
+
+.section-header {
+  display: flex; align-items: flex-start; gap: 24px;
+  margin-bottom: 48px;
+}
+.section-num {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: 4rem; line-height: 1;
+  color: rgba(30,144,255,0.12);
+  flex-shrink: 0; width: 72px; text-align: right;
+  margin-top: -8px;
+}
+.section-head-text {}
+.section-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.62rem;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--amber); margin-bottom: 6px;
+}
+.section-title {
+  font-family: 'Syne', sans-serif; font-weight: 700;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--white); line-height: 1.1;
+}
+.section-title span { color: var(--blue); }
+.section-line {
+  width: 48px; height: 3px;
+  background: linear-gradient(90deg, var(--blue), var(--teal));
+  margin-top: 14px; border-radius: 2px;
+}
+
+/* ─── PRESENTATION ─── */
+.pres-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+  align-items: center;
+}
+.pres-text p {
+  font-size: 1rem; color: var(--muted); line-height: 1.8;
+  font-weight: 300; margin-bottom: 20px;
+}
+.feature-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.feature-pill {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(30,144,255,0.08);
+  border: 1px solid var(--border);
+  border-radius: 4px; padding: 10px 16px;
+  font-size: 0.82rem; font-weight: 600;
+  transition: all 0.2s;
+}
+.feature-pill:hover { background: rgba(30,144,255,0.15); transform: translateX(4px); }
+.feature-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+.pres-visual {
+  background: var(--navy3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px;
+  position: relative; overflow: hidden;
+}
+.pres-visual::before {
+  content: ''; position: absolute; top: -30px; right: -30px;
+  width: 150px; height: 150px;
+  background: radial-gradient(circle, rgba(30,144,255,0.12) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.stat-box {
+  background: rgba(30,144,255,0.06);
+  border: 1px solid var(--border);
+  border-radius: 6px; padding: 18px;
+  text-align: center;
+}
+.stat-val {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: 2rem; color: var(--blue-light);
+  line-height: 1;
+}
+.stat-lbl { font-size: 0.65rem; color: var(--muted); margin-top: 4px; font-family: 'JetBrains Mono', monospace; letter-spacing: 1px; }
+
+/* ─── DÉFIS ─── */
+.defis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.defi-card {
+  background: rgba(245,166,35,0.05);
+  border: 1px solid rgba(245,166,35,0.15);
+  border-radius: 6px; padding: 24px;
+  position: relative; overflow: hidden;
+  transition: all 0.3s;
+}
+.defi-card:hover { background: rgba(245,166,35,0.09); transform: translateY(-4px); }
+.defi-card::before {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, var(--amber), transparent);
+}
+.defi-icon { font-size: 1.6rem; margin-bottom: 12px; }
+.defi-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.92rem; margin-bottom: 8px; }
+.defi-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.6; font-weight: 300; }
+
+/* ─── SOLUTION ─── */
+.solution-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.solution-item {
+  display: flex; align-items: flex-start; gap: 14px;
+  background: var(--navy3);
+  border: 1px solid var(--border);
+  border-radius: 6px; padding: 20px;
+  transition: all 0.3s;
+}
+.solution-item:hover { border-color: var(--blue); background: rgba(30,144,255,0.07); }
+.sol-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: rgba(30,144,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0;
+}
+.sol-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.88rem; margin-bottom: 4px; }
+.sol-desc { font-size: 0.75rem; color: var(--muted); line-height: 1.5; font-weight: 300; }
+
+/* ─── TABLEAU DE BORD ─── */
+.dash-mockup {
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden;
+}
+.dash-topbar {
+  background: var(--navy3); padding: 12px 20px;
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 1px solid var(--border2);
+}
+.db-dot { width: 10px; height: 10px; border-radius: 50%; }
+.dash-title-bar { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--muted); letter-spacing: 2px; }
+.dash-body { padding: 24px; }
+.dash-kpi-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 24px; }
+.kpi-widget {
+  background: var(--navy3); border: 1px solid var(--border);
+  border-radius: 8px; padding: 16px;
+  position: relative; overflow: hidden;
+}
+.kpi-widget::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px;
+}
+.kpi-w1::after { background: var(--blue); }
+.kpi-w2::after { background: var(--teal); }
+.kpi-w3::after { background: var(--amber); }
+.kpi-w4::after { background: #ff6b9d; }
+.kw-label { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+.kw-val { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2rem; line-height: 1.1; margin-top: 4px; }
+.kw-trend { font-size: 0.65rem; color: var(--teal); margin-top: 4px; font-family: 'JetBrains Mono', monospace; }
+.dash-charts { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; }
+.chart-box {
+  background: var(--navy3); border: 1px solid var(--border);
+  border-radius: 8px; padding: 16px;
+}
+.chart-label { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; color: var(--muted); letter-spacing: 2px; margin-bottom: 14px; }
+.bar-chart { display: flex; align-items: flex-end; gap: 6px; height: 80px; }
+.bc-bar { flex: 1; border-radius: 3px 3px 0 0; transition: height 0.3s; }
+.donut-wrap { display: flex; align-items: center; justify-content: center; height: 80px; }
+.donut {
+  width: 70px; height: 70px; border-radius: 50%;
+  background: conic-gradient(var(--blue) 0% 45%, var(--teal) 45% 70%, var(--amber) 70% 85%, rgba(238,244,255,0.1) 85% 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.donut-inner {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--navy3);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.75rem; color: var(--white);
+}
+
+/* ─── MODULE CARDS ─── */
+.module-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: start; }
+.module-info p { font-size: 0.9rem; color: var(--muted); line-height: 1.8; font-weight: 300; margin-bottom: 20px; }
+.module-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.module-features li {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 0.85rem; font-weight: 400;
+  padding: 10px 14px;
+  background: rgba(30,144,255,0.05);
+  border: 1px solid var(--border2); border-radius: 4px;
+  transition: all 0.2s;
+}
+.module-features li:hover { border-color: var(--border); background: rgba(30,144,255,0.1); }
+.module-features li::before { content: '→'; color: var(--blue); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; }
+.module-visual {
+  background: var(--navy3); border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden;
+}
+.mv-header {
+  background: rgba(30,144,255,0.08); padding: 14px 18px;
+  border-bottom: 1px solid var(--border2);
+  display: flex; align-items: center; gap: 10px;
+}
+.mv-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.82rem; }
+.mv-count { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--blue); }
+.mv-body { padding: 0; }
+.table-row {
+  display: grid; padding: 11px 18px;
+  border-bottom: 1px solid var(--border2);
+  font-size: 0.78rem; align-items: center;
+  transition: background 0.15s;
+}
+.table-row:hover { background: rgba(30,144,255,0.05); }
+.table-row:last-child { border-bottom: none; }
+.table-head {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.58rem;
+  color: var(--muted); letter-spacing: 2px; text-transform: uppercase;
+  background: rgba(238,244,255,0.03);
+}
+
+/* student table */
+.tr-students { grid-template-columns: 36px 1fr 100px 80px 70px; gap: 12px; }
+.stu-ava { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.6rem; font-weight: 700; }
+.status-tag { font-size: 0.55rem; padding: 2px 8px; border-radius: 10px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.5px; width: fit-content; }
+.st-active { background: rgba(0,212,180,0.15); color: var(--teal); border: 1px solid rgba(0,212,180,0.3); }
+.st-pause  { background: rgba(245,166,35,0.12); color: var(--amber); border: 1px solid rgba(245,166,35,0.25); }
+
+/* teacher table */
+.tr-teachers { grid-template-columns: 36px 1fr 100px 80px 60px; gap: 12px; }
+
+/* formations table */
+.tr-formations { grid-template-columns: 1fr 70px 80px 90px; gap: 12px; }
+.price-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--amber); font-weight: 500; }
+
+/* payments */
+.tr-payments { grid-template-columns: 1fr 100px 90px 70px; gap: 12px; }
+.pay-ok   { background: rgba(0,212,180,0.12); color: var(--teal); border: 1px solid rgba(0,212,180,0.25); }
+.pay-late { background: rgba(255,107,157,0.12); color: #ff6b9d; border: 1px solid rgba(255,107,157,0.25); }
+
+/* presences */
+.presence-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+.calendar-box {
+  background: var(--navy3); border: 1px solid var(--border);
+  border-radius: 10px; padding: 20px;
+}
+.cal-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.85rem; margin-bottom: 14px; color: var(--blue-light); }
+.cal-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 6px; }
+.cal-header { font-family: 'JetBrains Mono', monospace; font-size: 0.5rem; color: var(--muted); text-align: center; letter-spacing: 1px; padding-bottom: 4px; }
+.cal-day {
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+  border-radius: 4px; font-size: 0.6rem; font-family: 'JetBrains Mono', monospace;
+}
+.cd-p { background: rgba(0,212,180,0.2); color: var(--teal); }
+.cd-a { background: rgba(255,107,157,0.15); color: #ff6b9d; }
+.cd-e { background: rgba(238,244,255,0.04); color: var(--muted); }
+.presence-stats-col { display: flex; flex-direction: column; gap: 12px; }
+.pstat-card {
+  background: var(--navy3); border: 1px solid var(--border);
+  border-radius: 8px; padding: 18px 20px;
+  display: flex; align-items: center; gap: 16px;
+}
+.pstat-num {
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2.2rem;
+  line-height: 1; min-width: 70px;
+}
+.pstat-info {}
+.pstat-title { font-weight: 700; font-size: 0.85rem; }
+.pstat-sub { font-size: 0.72rem; color: var(--muted); font-weight: 300; margin-top: 3px; }
+.progress-bar { height: 4px; background: rgba(238,244,255,0.08); border-radius: 2px; margin-top: 8px; overflow: hidden; }
+.pb-fill { height: 100%; border-radius: 2px; }
+
+/* journal */
+.journal-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.log-feed {
+  background: var(--navy3); border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden;
+}
+.lf-header {
+  padding: 14px 20px; background: rgba(30,144,255,0.08);
+  border-bottom: 1px solid var(--border2);
+  display: flex; align-items: center; gap: 8px;
+}
+.lf-live { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); animation: blink 1.5s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.lf-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.82rem; }
+.log-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 20px; border-bottom: 1px solid var(--border2);
+  position: relative;
+}
+.log-item:last-child { border-bottom: none; }
+.log-time { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--muted); padding-top: 1px; width: 34px; flex-shrink: 0; }
+.log-indicator { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+.log-text {}
+.log-action { font-size: 0.78rem; font-weight: 600; }
+.log-detail { font-size: 0.65rem; color: var(--muted); margin-top: 2px; font-weight: 300; }
+.journal-stats { display: flex; flex-direction: column; gap: 12px; }
+.jstat {
+  background: var(--navy3); border: 1px solid var(--border);
+  border-radius: 8px; padding: 16px 20px;
+}
+.jstat-title { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.jstat-val { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.6rem; }
+
+/* interface section */
+.interface-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.ui-feature {
+  display: flex; align-items: flex-start; gap: 16px;
+  background: var(--navy3); border: 1px solid var(--border);
+  border-radius: 8px; padding: 20px;
+  transition: all 0.3s;
+}
+.ui-feature:hover { border-color: var(--blue); transform: translateX(4px); }
+.ui-feat-icon {
+  width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem;
+}
+.ui-feat-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; margin-bottom: 4px; }
+.ui-feat-desc { font-size: 0.77rem; color: var(--muted); line-height: 1.5; font-weight: 300; }
+
+/* tech stack */
+.tech-cols { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+.tech-group {
+  background: var(--navy3); border: 1px solid var(--border);
+  border-radius: 8px; padding: 20px; overflow: hidden; position: relative;
+}
+.tech-group::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+}
+.tg-backend::before   { background: linear-gradient(90deg, var(--blue), transparent); }
+.tg-frontend::before  { background: linear-gradient(90deg, var(--teal), transparent); }
+.tg-database::before  { background: linear-gradient(90deg, var(--amber), transparent); }
+.tg-visual::before    { background: linear-gradient(90deg, #ff6b9d, transparent); }
+.tech-cat { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.tech-items { display: flex; flex-direction: column; gap: 8px; }
+.tech-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.8rem; font-weight: 600;
+  padding: 8px 10px;
+  background: rgba(238,244,255,0.04); border-radius: 4px;
+}
+.tech-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+/* security */
+.security-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.sec-card {
+  background: var(--navy3); border: 1px solid var(--border);
+  border-radius: 8px; padding: 24px;
+  text-align: center; transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+.sec-card:hover { border-color: var(--teal); transform: translateY(-4px); }
+.sec-card::before {
+  content: ''; position: absolute; bottom: -20px; right: -20px;
+  width: 80px; height: 80px;
+  background: radial-gradient(circle, rgba(0,212,180,0.08) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.sec-icon { font-size: 2rem; margin-bottom: 12px; }
+.sec-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.92rem; margin-bottom: 6px; }
+.sec-desc { font-size: 0.75rem; color: var(--muted); line-height: 1.5; font-weight: 300; }
+
+/* advantages */
+.adv-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.adv-item {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 20px 22px;
+  background: linear-gradient(135deg, rgba(30,144,255,0.06) 0%, transparent 100%);
+  border: 1px solid var(--border); border-radius: 8px;
+  transition: all 0.3s;
+}
+.adv-item:hover { background: linear-gradient(135deg, rgba(30,144,255,0.12) 0%, transparent 100%); }
+.adv-num {
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.6rem;
+  color: rgba(30,144,255,0.25); line-height: 1; flex-shrink: 0;
+}
+.adv-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; margin-bottom: 4px; }
+.adv-desc { font-size: 0.77rem; color: var(--muted); line-height: 1.5; font-weight: 300; }
+
+/* futures */
+.future-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 14px; }
+.fut-card {
+  background: var(--navy3); border: 1px solid var(--border);
+  border-radius: 8px; padding: 20px 16px;
+  text-align: center; transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+.fut-card:hover { border-color: var(--amber); transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+.fut-icon { font-size: 2rem; margin-bottom: 12px; }
+.fut-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.82rem; margin-bottom: 6px; }
+.fut-desc { font-size: 0.7rem; color: var(--muted); line-height: 1.5; font-weight: 300; }
+.fut-coming {
+  margin-top: 10px; font-family: 'JetBrains Mono', monospace; font-size: 0.52rem;
+  letter-spacing: 1px; color: var(--amber);
+  background: rgba(245,166,35,0.1); border-radius: 2px; padding: 2px 6px; display: inline-block;
+}
+
+/* conclusion */
+.conclusion-box {
+  background: linear-gradient(135deg, var(--navy3) 0%, rgba(30,144,255,0.08) 100%);
+  border: 1px solid var(--border); border-radius: 12px;
+  padding: 48px; text-align: center;
+  position: relative; overflow: hidden;
+}
+.conclusion-box::before {
+  content: ''; position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(30,144,255,0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.concl-title {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  margin-bottom: 16px; position: relative;
+}
+.concl-title span { color: var(--blue); }
+.concl-text { font-size: 0.95rem; color: var(--muted); line-height: 1.8; max-width: 600px; margin: 0 auto 32px; font-weight: 300; position: relative; }
+.cta-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, var(--blue) 0%, #0060cc 100%);
+  color: white; text-decoration: none; padding: 14px 32px;
+  border-radius: 4px; font-family: 'Syne', sans-serif; font-weight: 700;
+  font-size: 0.88rem; letter-spacing: 1px;
+  transition: all 0.3s; position: relative;
+  box-shadow: 0 8px 30px rgba(30,144,255,0.3);
+}
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(30,144,255,0.4); }
+
+/* contact */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.contact-info {}
+.contact-company {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: 2.5rem; color: var(--white); line-height: 1;
+  margin-bottom: 8px;
+}
+.contact-company span { color: var(--amber); }
+.contact-tagline { font-size: 0.9rem; color: var(--muted); font-weight: 300; font-style: italic; margin-bottom: 28px; }
+.contact-phone {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: var(--navy3); border: 1px solid var(--border);
+  border-radius: 6px; padding: 16px 24px;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem;
+  margin-bottom: 28px;
+}
+.contact-services { display: flex; flex-direction: column; gap: 10px; }
+.cs-item {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 0.85rem; font-weight: 400;
+}
+.cs-item::before { content: '▸'; color: var(--blue); font-size: 0.75rem; }
+.contact-visual {
+  background: var(--navy3); border: 1px solid var(--border);
+  border-radius: 10px; padding: 32px;
+  text-align: center;
+}
+.cv-logo {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: 3rem; color: var(--blue);
+  text-shadow: 0 0 40px rgba(30,144,255,0.4);
+  margin-bottom: 8px;
+}
+.cv-sub { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; letter-spacing: 4px; color: var(--muted); margin-bottom: 24px; }
+.cv-divider { width: 40px; height: 2px; background: var(--amber); margin: 0 auto 24px; }
+.cv-tagline { font-size: 0.82rem; color: var(--muted); font-weight: 300; font-style: italic; line-height: 1.6; }
+
+/* ─── FOOTER ─── */
+.footer {
+  background: var(--navy2);
+  padding: 28px 80px;
+  border-top: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-brand { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.85rem; color: var(--blue); }
+.footer-copy { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; color: var(--muted); letter-spacing: 1px; }
+
+/* ─── ANIMATIONS ─── */
+.section { animation: fadeIn 0.6s ease both; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .sidenav { display: none; }
+  main { margin-left: 0; }
+  .section { padding: 48px 24px; }
+  .cover { padding: 60px 24px; }
+  .cover-circle { display: none; }
+  .pres-grid, .module-layout, .dash-charts, .tech-cols, .contact-grid,
+  .journal-wrap, .presence-layout, .interface-grid, .adv-list,
+  .solution-grid, .footer { grid-template-columns: 1fr; }
+  .future-grid { grid-template-columns: repeat(2,1fr); }
+  .dash-kpi-row { grid-template-columns: repeat(2,1fr); }
+  .security-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDENAV -->
+<nav class="sidenav">
+  <div class="sidenav-logo">SCP</div>
+  <a class="sidenav-num" href="#s1">1</a>
+  <a class="sidenav-num" href="#s2">2</a>
+  <a class="sidenav-num" href="#s3">3</a>
+  <a class="sidenav-num" href="#s4">4</a>
+  <a class="sidenav-num" href="#s5">5</a>
+  <a class="sidenav-num" href="#s6">6</a>
+  <a class="sidenav-num" href="#s7">7</a>
+  <a class="sidenav-num" href="#s8">8</a>
+  <a class="sidenav-num" href="#s9">9</a>
+  <a class="sidenav-num" href="#s10">10</a>
+  <a class="sidenav-num" href="#s11">11</a>
+  <a class="sidenav-num" href="#s12">12</a>
+  <a class="sidenav-num" href="#s13">13</a>
+</nav>
+
+<main>
+
+<!-- COVER -->
+<section class="cover" id="top">
+  <div class="cover-bg"></div>
+  <div class="cover-grid-lines"></div>
+  <div class="cover-content">
+    <div class="cover-eyebrow">Catalogue Professionnel 2025</div>
+    <h1 class="cover-title">Smart<span>Campus</span><br>Pro</h1>
+    <p class="cover-subtitle">Plateforme Intelligente de Gestion des Établissements de Formation Professionnelle</p>
+    <p class="cover-tagline">Une solution numérique moderne pour superviser et développer efficacement votre centre de formation.</p>
+    <div class="cover-badges">
+      <span class="badge">Gestion complète</span>
+      <span class="badge">Temps réel</span>
+      <span class="badge">Interface intuitive</span>
+      <span class="badge">Données sécurisées</span>
+    </div>
+  </div>
+  <div class="cover-circle">
+    <div class="cover-inner-logo">SCP<small>PROMETHEUS</small></div>
+  </div>
+</section>
+
+<!-- 1. PRÉSENTATION -->
+<section class="section" id="s1">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-head-text">
+      <div class="section-label">Introduction</div>
+      <h2 class="section-title">Présentation de <span>la solution</span></h2>
+      <div class="section-line"></div>
+    </div>
+  </div>
+  <div class="pres-grid">
+    <div class="pres-text">
+      <p><strong style="color:var(--white)">SmartCampus Pro</strong> est une application professionnelle conçue pour aider les établissements de formation à <em style="color:var(--blue-light)">gérer, superviser et analyser leurs activités en temps réel</em>.</p>
+      <p>La plateforme centralise toutes les informations importantes et permet aux responsables d'établissement de piloter efficacement leur institution depuis une interface unique et intuitive.</p>
+      <div class="feature-pills">
+        <div class="feature-pill"><span class="dot"></span>Gestion des étudiants</div>
+        <div class="feature-pill"><span class="dot"></span>Gestion des enseignants</div>
+        <div class="feature-pill"><span class="dot"></span>Gestion des formations</div>
+        <div class="feature-pill"><span class="dot"></span>Suivi des paiements</div>
+        <div class="feature-pill"><span class="dot"></span>Suivi des présences</div>
+        <div class="feature-pill"><span class="dot"></span>Statistiques académiques</div>
+      </div>
+    </div>
+    <div class="pres-visual">
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-val" style="color:var(--blue-light)">847</div><div class="stat-lbl">Étudiants gérés</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--teal)">24</div><div class="stat-lbl">Formations actives</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:var(--amber)">38</div><div class="stat-lbl">Enseignants</div></div>
+        <div class="stat-box"><div class="stat-val" style="color:#ff6b9d">99%</div><div class="stat-lbl">Disponibilité</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. DÉFIS -->
+<section class="section" id="s2">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-head-text">
+      <div class="section-label">Problématique</div>
+      <h2 class="section-title">Les défis des <span>centres de formation</span></h2>
+      <div class="section-line"></div>
+    </div>
+  </div>
+  <div class="defis-grid">
+    <div class="defi-card"><div class="defi-icon">📄</div><div class="defi-title">Documents papier</div><div class="defi-desc">Utilisation excessive de documents physiques, risques de perte et manque d'accessibilité.</div></div>
+    <div class="defi-card"><div class="defi-icon">🔗</div><div class="defi-title">Absence de centralisation</div><div class="defi-desc">Données dispersées dans plusieurs outils sans cohérence ni synchronisation.</div></div>
+    <div class="defi-card"><div class="defi-icon">💸</div><div class="defi-title">Suivi des paiements</div><div class="defi-desc">Difficulté à suivre les frais, détecter les retards et générer des rapports financiers.</div></div>
+    <div class="defi-card"><div class="defi-icon">📊</div><div class="defi-title">Manque de statistiques</div><div class="defi-desc">Absence de données fiables pour prendre des décisions stratégiques éclairées.</div></div>
+    <div class="defi-card"><div class="defi-icon">👁️</div><div class="defi-title">Supervision difficile</div><div class="defi-desc">Impossibilité de superviser efficacement les activités du personnel en temps réel.</div></div>
+  </div>
+</section>
+
+<!-- 3. SOLUTION -->
+<section class="section" id="s3">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-head-text">
+      <div class="section-label">Notre réponse</div>
+      <h2 class="section-title">Notre solution : <span>SmartCampus Pro</span></h2>
+      <div class="section-line"></div>
+    </div>
+  </div>
+  <div class="solution-grid">
+    <div class="solution-item"><div class="sol-icon">🏗️</div><div><div class="sol-title">Organisation améliorée</div><div class="sol-desc">Structurez vos processus administratifs avec une architecture claire et efficace.</div></div></div>
+    <div class="solution-item"><div class="sol-icon">⚙️</div><div><div class="sol-title">Automatisation</div><div class="sol-desc">Automatisez les processus répétitifs : reçus, alertes, rapports et notifications.</div></div></div>
+    <div class="solution-item"><div class="sol-icon">📈</div><div><div class="sol-title">Performances académiques</div><div class="sol-desc">Suivez en temps réel les résultats et l'assiduité de chaque étudiant.</div></div></div>
+    <div class="solution-item"><div class="sol-icon">🔍</div><div><div class="sol-title">Contrôle interne</div><div class="sol-desc">Auditez toutes les activités et garantissez la transparence totale des opérations.</div></div></div>
+  </div>
+</section>
+
+<!-- 4. TABLEAU DE BORD -->
+<section class="section" id="s4">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-head-text">
+      <div class="section-label">Module principal</div>
+      <h2 class="section-title">Tableau de bord <span>intelligent</span></h2>
+      <div class="section-line"></div>
+    </div>
+  </div>
+  <div class="dash-mockup">
+    <div class="dash-topbar">
+      <div class="db-dot" style="background:#ff5f57"></div>
+      <div class="db-dot" style="background:#ffbd2e"></div>
+      <div class="db-dot" style="background:#28c840"></div>
+      <div class="dash-title-bar">SMARTCAMPUS PRO — TABLEAU DE BORD</div>
+    </div>
+    <div class="dash-body">
+      <div class="dash-kpi-row">
+        <div class="kpi-widget kpi-w1">
+          <div class="kw-label">Étudiants</div>
+          <div class="kw-val" style="color:var(--blue-light)">847</div>
+          <div class="kw-trend">↑ +12 ce mois</div>
+        </div>
+        <div class="kpi-widget kpi-w2">
+          <div class="kw-label">Formations</div>
+          <div class="kw-val" style="color:var(--teal)">24</div>
+          <div class="kw-trend">↑ +2 nouvelles</div>
+        </div>
+        <div class="kpi-widget kpi-w3">
+          <div class="kw-label">Enseignants</div>
+          <div class="kw-val" style="color:var(--amber)">38</div>
+          <div class="kw-trend">→ Stable</div>
+        </div>
+        <div class="kpi-widget kpi-w4">
+          <div class="kw-label">Paiements</div>
+          <div class="kw-val" style="color:#ff6b9d">4,25M</div>
+          <div class="kw-trend">↑ +18% vs fév.</div>
+        </div>
+      </div>
+      <div class="dash-charts">
+        <div class="chart-box">
+          <div class="chart-label">Inscriptions mensuelles</div>
+          <div class="bar-chart">
+            <div class="bc-bar" style="height:35%;background:rgba(30,144,255,0.4)"></div>
+            <div class="bc-bar" style="height:55%;background:rgba(30,144,255,0.5)"></div>
+            <div class="bc-bar" style="height:48%;background:rgba(30,144,255,0.4)"></div>
+            <div class="bc-bar" style="height:70%;background:rgba(30,144,255,0.6)"></div>
+            <div class="bc-bar" style="height:60%;background:rgba(30,144,255,0.5)"></div>
+            <div class="bc-bar" style="height:85%;background:var(--blue)"></div>
+            <div class="bc-bar" style="height:72%;background:rgba(30,144,255,0.6)"></div>
+            <div class="bc-bar" style="height:90%;background:var(--blue)"></div>
+          </div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-label">Répartition formations</div>
+          <div class="donut-wrap">
+            <div class="donut"><div class="donut-inner">45%</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. ÉTUDIANTS -->
+<section class="section" id="s5">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div class="section-head-text">
+      <div class="section-label">Gestion académique</div>
+      <h2 class="section-title">Gestion des <span>étudiants</span></h2>
+      <div class="section-line"></div>
+    </div>
+  </div>
+  <div class="module-layout">
+    <div class="module-info">
+      <p>Organisez toutes les informations académiques de vos étudiants depuis un registre centralisé et sécurisé.</p>
+      <ul class="module-features">
+        <li>Inscription des étudiants</li>
+        <li>Gestion des dossiers</li>
+        <li>Modification des informations</li>
+        <li>Suivi des formations</li>
+        <li>Historique académique</li>
+      </ul>
+    </div>
+    <div class="module-visual">
+      <div class="mv-header">
+        <div class="mv-title">Registre des étudiants</div>
+        <div class="mv-count">847 entrées</div>
+      </div>
+      <div class="mv-body">
+        <div class="table-row tr-students table-head">
+          <span></span><span>Nom</span><span>Formation</span><span>Inscription</span><span>Statut</span>
+        </div>
+        <div class="table-row tr-students">
+          <div class="stu-ava" style="background:rgba(30,144,255,0.2);color:var(--blue-light)">AK</div>
+          <span>Amadou Koné</span><span style="color:var(--muted);font-size:0.75rem">Dév. Web</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--muted)">03/01/25</span>
+          <div class="status-tag st-active">Actif</div>
+        </div>
+        <div class="table-row tr-students">
+          <div class="stu-ava" style="background:rgba(0,212,180,0.15);color:var(--teal)">FD</div>
+          <span>Fatima Diallo</span><span style="color:var(--muted);font-size:0.75rem">Gestion</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--muted)">15/02/25</span>
+          <div class="status-tag st-active">Actif</div>
+        </div>
+        <div class="table-row tr-students">
+          <div class="stu-ava" style="background:rgba(245,166,35,0.15);color:var(--amber)">MB</div>
+          <span>Moussa Bah</span><span style="color:var(--muted);font-size:0.75rem">Marketing</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--muted)">10/03/25</span>
+          <div class="status-tag st-pause">Pause</div>
+        </div>
+        <div class="table-row tr-students">
+          <div class="stu-ava" style="background:rgba(255,107,157,0.15);color:#ff6b9d">ND</div>
+          <span>Nadia Diop</span><span style="color:var(--muted);font-size:0.75rem">Finance</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--muted)">20/01/25</span>
+          <div class="status-tag st-active">Actif</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. ENSEIGNANTS -->
+<section class="section" id="s6">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <div class="section-head-text">
+      <div class="section-label">Personnel</div>
+      <h2 class="section-title">Gestion des <span>enseignants</span></h2>
+      <div class="section-line"></div>
+    </div>
+  </div>
+  <div class="module-layout">
+    <div class="module-info">
+      <p>Gérez efficacement votre personnel enseignant, leurs attributions et leur planning depuis un espace dédié.</p>
+      <ul class="module-features">
+        <li>Ajout des enseignants</li>
+        <li>Informations professionnelles</li>
+        <li>Attribution des cours</li>
+        <li>Gestion du planning</li>
+        <li>Suivi des activités pédagogiques</li>
+      </ul>
+    </div>
+    <div class="module-visual">
+      <div class="mv-header">
+        <div class="mv-title">Corps enseignant</div>
+        <div class="mv-count">38 enseignants</div>
+      </div>
+      <div class="mv-body">
+        <div class="table-row tr-teachers table-head">
+          <span></span><span>Nom</span><span>Spécialité</span><span>Niveau</span><span>Cours</span>
+        </div>
+        <div class="table-row tr-teachers">
+          <div class="stu-ava" style="background:rgba(245,166,35,0.2);color:var(--amber)">PK</div>
+          <span>Prof. Kamara</span><span style="color:var(--muted);font-size:0.75rem">Informatique</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--teal)">Niv. 2</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--blue)">3 actifs</span>
+        </div>
+        <div class="table-row tr-teachers">
+          <div class="stu-ava" style="background:rgba(30,144,255,0.2);color:var(--blue-light)">SN</div>
+          <span>Prof. Ndiaye</span><span style="color:var(--muted);font-size:0.75rem">Marketing</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--teal)">Niv. 3</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--blue)">2 actifs</span>
+        </div>
+        <div class="table-row tr-teachers">
+          <div class="stu-ava" style="background:rgba(0,212,180,0.15);color:var(--teal)">AB</div>
+          <span>Prof. Barry</span><span style="color:var(--muted);font-size:0.75rem">Gestion</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--teal)">Niv. 2</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--blue)">4 actifs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. FORMATIONS -->
+<section class="section" id="s7">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <div class="section-head-text">
+      <div class="section-label">Offre pédagogique</div>
+      <h2 class="section-title">Gestion des <span>formations</span></h2>
+      <div class="section-line"></div>
+    </div>
+  </div>
+  <div class="module-layout">
+    <div class="module-info">
+      <p>Structurez et organisez vos programmes de formation avec tous leurs paramètres et configurations.</p>
+      <ul class="module-features">
+        <li>Nom du programme</li>
+        <li>Durée de la formation</li>
+        <li>Modules d'apprentissage</li>
+        <li>Enseignants responsables</li>
+        <li>Frais de formation</li>
+      </ul>
+    </div>
+    <div class="module-visual">
+      <div class="mv-header">
+        <div class="mv-title">Catalogue des formations</div>
+        <div class="mv-count">24 programmes</div>
+      </div>
+      <div class="mv-body">
+        <div class="table-row tr-formations table-head">
+          <span>Programme</span><span>Durée</span><span>Étudiants</span><span>Frais</span>
+        </div>
+        <div class="table-row tr-formations">
+          <span>Développement Web</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--muted)">12 mois</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--blue)">45</span>
+          <span class="price-tag">150 000 F</span>
+        </div>
+        <div class="table-row tr-formations">
+          <span>Gestion d'Entreprise</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--muted)">8 mois</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--blue)">32</span>
+          <span class="price-tag">120 000 F</span>
+        </div>
+        <div class="table-row tr-formations">
+          <span>Marketing Digital</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--muted)">6 mois</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--blue)">28</span>
+          <span class="price-tag">100 000 F</span>
+        </div>
+        <div class="table-row tr-formations">
+          <span>Finance & Comptabilité</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--muted)">10 mois</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--blue)">21</span>
+          <span class="price-tag">135 000 F</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. PAIEMENTS -->
+<section class="section" id="s8">
+  <div class="section-header">
+    <div class="section-num">08</div>
+    <div class="section-head-text">
+      <div class="section-label">Finance</div>
+      <h2 class="section-title">Gestion des <span>paiements</span></h2>
+      <div class="section-line"></div>
+    </div>
+  </div>
+  <div class="module-layout">
+    <div class="module-info">
+      <p>Suivez efficacement les flux financiers de votre établissement avec précision et transparence.</p>
+      <ul class="module-features">
+        <li>Enregistrement des paiements</li>
+        <li>Génération automatique de reçus</li>
+        <li>Historique des transactions</li>
+        <li>Suivi des frais de formation</li>
+        <li>Identification des retards</li>
+      </ul>
+    </div>
+    <div class="module-visual">
+      <div class="mv-header">
+        <div class="mv-title">Transactions — Mars 2025</div>
+        <div class="mv-count" style="color:var(--amber)">4 250 000 FCFA</div>
+      </div>
+      <div class="mv-body">
+        <div class="table-row tr-payments table-head">
+          <span>Étudiant</span><span>Formation</span><span>Montant</span><span>Statut</span>
+        </div>
+        <div class="table-row tr-payments">
+          <span>Amadou Koné</span>
+          <span style="font-size:0.72rem;color:var(--muted)">Dév. Web</span>
+          <span class="price-tag">75 000 F</span>
+          <div class="status-tag pay-ok">Payé</div>
+        </div>
+        <div class="table-row tr-payments">
+          <span>Fatima Diallo</span>
+          <span style="font-size:0.72rem;color:var(--muted)">Gestion</span>
+          <span class="price-tag">60 000 F</span>
+          <div class="status-tag pay-ok">Payé</div>
+        </div>
+        <div class="table-row tr-payments">
+          <span>Moussa Bah</span>
+          <span style="font-size:0.72rem;color:var(--muted)">Marketing</span>
+          <span class="price-tag">50 000 F</span>
+          <div class="status-tag pay-late">Retard</div>
+        </div>
+        <div class="table-row tr-payments">
+          <span>Nadia Diop</span>
+          <span style="font-size:0.72rem;color:var(--muted)">Finance</span>
+          <span class="price-tag">67 500 F</span>
+          <div class="status-tag pay-ok">Payé</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. PRÉSENCES -->
+<section class="section" id="s9">
+  <div class="section-header">
+    <div class="section-num">09</div>
+    <div class="section-head-text">
+      <div class="section-label">Assiduité</div>
+      <h2 class="section-title">Suivi des <span>présences</span></h2>
+      <div class="section-line"></div>
+    </div>
+  </div>
+  <div class="presence-layout">
+    <div class="calendar-box">
+      <div class="cal-title">Semaine du 10 au 16 Mars 2025</div>
+      <div class="cal-grid">
+        <div class="cal-header">LUN</div><div class="cal-header">MAR</div><div class="cal-header">MER</div>
+        <div class="cal-header">JEU</div><div class="cal-header">VEN</div><div class="cal-header">SAM</div><div class="cal-header">DIM</div>
+        <div class="cal-day cd-p">✓</div><div class="cal-day cd-p">✓</div><div class="cal-day cd-a">✗</div>
+        <div class="cal-day cd-p">✓</div><div class="cal-day cd-p">✓</div><div class="cal-day cd-p">✓</div><div class="cal-day cd-e">—</div>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:16px;">
+        <span style="font-size:0.7rem;color:var(--teal);display:flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:2px;background:rgba(0,212,180,0.3);display:inline-block"></span>Présent</span>
+        <span style="font-size:0.7rem;color:#ff6b9d;display:flex;align-items:center;gap:6px;"><span style="width:8px;height:8px;border-radius:2px;background:rgba(255,107,157,0.3);display:inline-block"></span>Absent</span>
+      </div>
+    </div>
+    <div class="presence-stats-col">
+      <div class="pstat-card">
+        <div class="pstat-num" style="color:var(--teal)">94%</div>
+        <div class="pstat-info">
+          <div class="pstat-title">Taux de présence global</div>
+          <div class="pstat-sub">847 étudiants suivis ce mois</div>
+          <div class="progress-bar"><div class="pb-fill" style="width:94%;background:var(--teal)"></div></div>
+        </div>
+      </div>
+      <div class="pstat-card">
+        <div class="pstat-num" style="color:#ff6b9d">6%</div>
+        <div class="pstat-info">
+          <div class="pstat-title">Taux d'absence</div>
+          <div class="pstat-sub">51 absences enregistrées</div>
+          <div class="progress-bar"><div class="pb-fill" style="width:6%;background:#ff6b9d"></div></div>
+        </div>
+      </div>
+      <div class="pstat-card">
+        <div class="pstat-num" style="color:var(--amber)">12</div>
+        <div class="pstat-info">
+          <div class="pstat-title">Alertes générées</div>
+          <div class="pstat-sub">Absences répétées à traiter</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. JOURNAL -->
+<section class="section" id="s10">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <div class="section-head-text">
+      <div class="section-label">Traçabilité</div>
+      <h2 class="section-title">Journal d'activité & <span>supervision</span></h2>
+      <div class="section-line"></div>
+    </div>
+  </div>
+  <div class="journal-wrap">
+    <div class="log-feed">
+      <div class="lf-header">
+        <div class="lf-live"></div>
+        <div class="lf-title">Activités en direct</div>
+        <span style="margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--muted)">Aujourd'hui</span>
+      </div>
+      <div class="log-item">
+        <div class="log-time">09:14</div>
+        <div class="log-indicator" style="background:var(--teal)"></div>
+        <div class="log-text"><div class="log-action">Connexion administrateur</div><div class="log-detail">admin@smartcampus.cm · IP 192.168.1.4</div></div>
+      </div>
+      <div class="log-item">
+        <div class="log-time">09:32</div>
+        <div class="log-indicator" style="background:var(--amber)"></div>
+        <div class="log-text"><div class="log-action">Paiement enregistré</div><div class="log-detail">Amadou Koné · 75 000 FCFA · Reçu généré</div></div>
+      </div>
+      <div class="log-item">
+        <div class="log-time">10:05</div>
+        <div class="log-indicator" style="background:var(--blue)"></div>
+        <div class="log-text"><div class="log-action">Dossier étudiant modifié</div><div class="log-detail">Nadia Diop · Formation mise à jour</div></div>
+      </div>
+      <div class="log-item">
+        <div class="log-time">11:47</div>
+        <div class="log-indicator" style="background:#ff6b9d"></div>
+        <div class="log-text"><div class="log-action">Suppression de données</div><div class="log-detail">Cours annulé · Comptabilité N1</div></div>
+      </div>
+      <div class="log-item">
+        <div class="log-time">14:22</div>
+        <div class="log-indicator" style="background:var(--teal)"></div>
+        <div class="log-text"><div class="log-action">Nouvel étudiant inscrit</div><div class="log-detail">Ibrahim Sow · Marketing Digital</div></div>
+      </div>
+    </div>
+    <div class="journal-stats">
+      <div class="jstat">
+        <div class="jstat-title">Actions aujourd'hui</div>
+        <div class="jstat-val" style="color:var(--blue-light)">247</div>
+      </div>
+      <div class="jstat">
+        <div class="jstat-title">Utilisateurs connectés</div>
+        <div class="jstat-val" style="color:var(--teal)">8</div>
+      </div>
+      <div class="jstat">
+        <div class="jstat-title">Alertes de sécurité</div>
+        <div class="jstat-val" style="color:var(--amber)">0</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. INTERFACE -->
+<section class="section" id="s11">
+  <div class="section-header">
+    <div class="section-num">11</div>
+    <div class="section-head-text">
+      <div class="section-label">UX/UI</div>
+      <h2 class="section-title">Interface moderne & <span>design innovant</span></h2>
+      <div class="section-line"></div>
+    </div>
+  </div>
+  <div class="interface-grid">
+    <div class="ui-feature">
+      <div class="ui-feat-icon" style="background:rgba(30,144,255,0.15)">🎨</div>
+      <div><div class="ui-feat-title">Design professionnel sombre</div><div class="ui-feat-desc">Interface dark premium avec fond profond, contrastes maîtrisés et typographie soignée pour une utilisation prolongée sans fatigue visuelle.</div></div>
+    </div>
+    <div class="ui-feature">
+      <div class="ui-feat-icon" style="background:rgba(0,212,180,0.1)">⚡</div>
+      <div><div class="ui-feat-title">Navigation fluide & intuitive</div><div class="ui-feat-desc">Architecture de l'information pensée pour les responsables d'établissement. Accès en 2 clics à toutes les fonctionnalités critiques.</div></div>
+    </div>
+    <div class="ui-feature">
+      <div class="ui-feat-icon" style="background:rgba(245,166,35,0.1)">📊</div>
+      <div><div class="ui-feat-title">Graphiques interactifs</div><div class="ui-feat-desc">Visualisations dynamiques avec Chart.js : courbes, histogrammes, jauges et tableaux de bord adaptatifs en temps réel.</div></div>
+    </div>
+    <div class="ui-feature">
+      <div class="ui-feat-icon" style="background:rgba(255,107,157,0.1)">✨</div>
+      <div><div class="ui-feat-title">Animations de particules</div><div class="ui-feat-desc">Effets visuels modernes avec Particles.js pour une ambiance technologique distinctive qui valorise l'image de votre établissement.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. TECHNOLOGIES -->
+<section class="section" id="s12">
+  <div class="section-header">
+    <div class="section-num">12</div>
+    <div class="section-head-text">
+      <div class="section-label">Stack technique</div>
+      <h2 class="section-title">Technologies <span>utilisées</span></h2>
+      <div class="section-line"></div>
+    </div>
+  </div>
+  <div class="tech-cols">
+    <div class="tech-group tg-backend">
+      <div class="tech-cat">Backend</div>
+      <div class="tech-items">
+        <div class="tech-item"><div class="tech-dot" style="background:var(--blue)"></div>PHP / Laravel</div>
+        <div class="tech-item"><div class="tech-dot" style="background:var(--blue)"></div>Node.js</div>
+        <div class="tech-item"><div class="tech-dot" style="background:var(--blue)"></div>Python (Django)</div>
+      </div>
+    </div>
+    <div class="tech-group tg-frontend">
+      <div class="tech-cat">Frontend</div>
+      <div class="tech-items">
+        <div class="tech-item"><div class="tech-dot" style="background:var(--teal)"></div>HTML5 / CSS3</div>
+        <div class="tech-item"><div class="tech-dot" style="background:var(--teal)"></div>JavaScript</div>
+        <div class="tech-item"><div class="tech-dot" style="background:var(--teal)"></div>React.js / Vue.js</div>
+      </div>
+    </div>
+    <div class="tech-group tg-database">
+      <div class="tech-cat">Base de données</div>
+      <div class="tech-items">
+        <div class="tech-item"><div class="tech-dot" style="background:var(--amber)"></div>MySQL</div>
+        <div class="tech-item"><div class="tech-dot" style="background:var(--amber)"></div>PostgreSQL</div>
+      </div>
+    </div>
+    <div class="tech-group tg-visual">
+      <div class="tech-cat">Bibliothèques UI</div>
+      <div class="tech-items">
+        <div class="tech-item"><div class="tech-dot" style="background:#ff6b9d"></div>Chart.js</div>
+        <div class="tech-item"><div class="tech-dot" style="background:#ff6b9d"></div>Particles.js</div>
+        <div class="tech-item"><div class="tech-dot" style="background:#ff6b9d"></div>Bootstrap / Tailwind</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13. SÉCURITÉ + AVANTAGES + ÉVOLUTIONS + CONCLUSION + CONTACT -->
+<section class="section" id="s13">
+  <div class="section-header">
+    <div class="section-num">13</div>
+    <div class="section-head-text">
+      <div class="section-label">Protection des données</div>
+      <h2 class="section-title">Sécurité du <span>système</span></h2>
+      <div class="section-line"></div>
+    </div>
+  </div>
+  <div class="security-grid">
+    <div class="sec-card"><div class="sec-icon">🔐</div><div class="sec-title">Authentification sécurisée</div><div class="sec-desc">Connexion par identifiants chiffrés avec sessions expirables et double vérification.</div></div>
+    <div class="sec-card"><div class="sec-icon">👥</div><div class="sec-title">Gestion des rôles</div><div class="sec-desc">Accès différenciés selon le profil : administrateur, enseignant, comptable, direction.</div></div>
+    <div class="sec-card"><div class="sec-icon">📋</div><div class="sec-title">Journal d'activité</div><div class="sec-desc">Toutes les actions sont tracées et horodatées pour audit et transparence totale.</div></div>
+    <div class="sec-card"><div class="sec-icon">💾</div><div class="sec-title">Sauvegardes automatiques</div><div class="sec-desc">Backups planifiés quotidiennement pour prévenir toute perte de données critique.</div></div>
+    <div class="sec-card"><div class="sec-icon">🛡️</div><div class="sec-title">Protection des données</div><div class="sec-desc">Chiffrement des données sensibles et conformité aux bonnes pratiques de sécurité.</div></div>
+    <div class="sec-card"><div class="sec-icon">🔒</div><div class="sec-title">Accès contrôlé</div><div class="sec-desc">Chaque utilisateur n'accède qu'aux modules correspondant à son niveau d'autorisation.</div></div>
+  </div>
+</section>
+
+<!-- AVANTAGES -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-num">14</div>
+    <div class="section-head-text">
+      <div class="section-label">Bénéfices</div>
+      <h2 class="section-title">Avantages pour votre <span>établissement</span></h2>
+      <div class="section-line"></div>
+    </div>
+  </div>
+  <div class="adv-list">
+    <div class="adv-item"><div class="adv-num">01</div><div><div class="adv-title">Gestion administrative moderne</div><div class="adv-desc">Digitalisez l'ensemble de vos processus administratifs et éliminez les tâches manuelles répétitives.</div></div></div>
+    <div class="adv-item"><div class="adv-num">02</div><div><div class="adv-title">Organisation académique optimisée</div><div class="adv-desc">Structurez vos formations, plannings et ressources pédagogiques de manière cohérente et efficace.</div></div></div>
+    <div class="adv-item"><div class="adv-num">03</div><div><div class="adv-title">Supervision centralisée</div><div class="adv-desc">Pilotez toutes les activités de votre institution depuis un point de contrôle unique et intégré.</div></div></div>
+    <div class="adv-item"><div class="adv-num">04</div><div><div class="adv-title">Transparence financière</div><div class="adv-desc">Contrôlez chaque franc, générez des rapports et identifiez les anomalies en temps réel.</div></div></div>
+    <div class="adv-item" style="grid-column: span 2;"><div class="adv-num">05</div><div><div class="adv-title">Statistiques & analyses en temps réel</div><div class="adv-desc">Des données exploitables pour prendre des décisions stratégiques éclairées et améliorer continuellement la performance de votre établissement.</div></div></div>
+  </div>
+</section>
+
+<!-- ÉVOLUTIONS -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-num">15</div>
+    <div class="section-head-text">
+      <div class="section-label">Roadmap</div>
+      <h2 class="section-title">Évolutions <span>futures</span></h2>
+      <div class="section-line"></div>
+    </div>
+  </div>
+  <div class="future-grid">
+    <div class="fut-card"><div class="fut-icon">📱</div><div class="fut-title">Paiement Mobile Money</div><div class="fut-desc">Intégration MTN MoMo, Orange Money et Wave pour régler les frais directement depuis le téléphone.</div><div class="fut-coming">Bientôt</div></div>
+    <div class="fut-card"><div class="fut-icon">🎓</div><div class="fut-title">Plateforme E-learning</div><div class="fut-desc">Cours en ligne, vidéos et ressources pédagogiques accessibles à distance pour les étudiants.</div><div class="fut-coming">En cours</div></div>
+    <div class="fut-card"><div class="fut-icon">📲</div><div class="fut-title">App Mobile Étudiant</div><div class="fut-desc">Application iOS et Android pour suivre ses cours, présences et paiements en mobilité.</div><div class="fut-coming">Bientôt</div></div>
+    <div class="fut-card"><div class="fut-icon">🏅</div><div class="fut-title">Certificats Numériques</div><div class="fut-desc">Génération et vérification de diplômes et attestations numériques sécurisés par blockchain.</div><div class="fut-coming">Planifié</div></div>
+    <div class="fut-card"><div class="fut-icon">📝</div><div class="fut-title">Examens en Ligne</div><div class="fut-desc">Module de création, passation et correction automatique d'évaluations et examens en ligne.</div><div class="fut-coming">Planifié</div></div>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-num">16</div>
+    <div class="section-head-text">
+      <div class="section-label">En résumé</div>
+      <h2 class="section-title">Conclusion</h2>
+      <div class="section-line"></div>
+    </div>
+  </div>
+  <div class="conclusion-box">
+    <div class="concl-title"><span>SmartCampus Pro</span> — La plateforme qui transforme votre établissement</div>
+    <p class="concl-text">Une solution complète, sécurisée et intuitive pour moderniser la gestion de votre centre de formation, améliorer vos performances et piloter efficacement toutes vos activités depuis une interface unique.</p>
+    <a href="#contact" class="cta-btn">Contactez-nous → Prometheus</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="section-header">
+    <div class="section-num">17</div>
+    <div class="section-head-text">
+      <div class="section-label">Nous joindre</div>
+      <h2 class="section-title">Contact</h2>
+      <div class="section-line"></div>
+    </div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-company">Pro<span>me</span>theus</div>
+      <div class="contact-tagline">Solutions numériques intelligentes pour entreprises modernes</div>
+      <div class="contact-phone">📞 <span style="font-family:'JetBrains Mono',monospace">+237 698 302 962</span></div>
+      <div class="contact-services">
+        <div class="cs-item">Développement d'applications professionnelles</div>
+        <div class="cs-item">Digitalisation des entreprises</div>
+        <div class="cs-item">Solutions de gestion intelligente</div>
+        <div class="cs-item">Conception de plateformes technologiques modernes</div>
+      </div>
+    </div>
+    <div class="contact-visual">
+      <div class="cv-logo">SCP</div>
+      <div class="cv-sub">SMARTCAMPUS PRO</div>
+      <div class="cv-divider"></div>
+      <div class="cv-tagline">« Modernisez votre gestion,<br>amplifiez votre performance. »</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">SmartCampus Pro</div>
+  <div class="footer-copy">© 2025 Prometheus · </div>
+</footer>
+
+</main>
+</body>
+</html>
